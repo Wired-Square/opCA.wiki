@@ -23,6 +23,7 @@ OPCA is the 1Password Certificate Authority. It's job is to manage a private cer
 - not_before
 - not_after
 - serial
+- revocation_date (%Y%m%d%H%M%SZ format)
 
 ### CA Database
 
