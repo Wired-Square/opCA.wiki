@@ -7,7 +7,7 @@ OPCA is the 1Password Certificate Authority. It's job is to manage a private cer
 - The CA certificate bundle has a private key and a x509 certificate
 - All certificate bundles have a x509 certificate
 - The CA database has the title "CA_Database"
-- The CA database will have a "config" section
+- The CA database will include a document called ca-db-export.sql which is a SQLite export
 - The CA database will have a section for each certificate signed, and the section title is the serial number of the certificate
 
 ## Object Data
@@ -23,25 +23,35 @@ OPCA is the 1Password Certificate Authority. It's job is to manage a private cer
 - not_before
 - not_after
 - serial
-- revocation_date (%Y%m%d%H%M%SZ format)
 
 ### CA Database
 
-config
-- next_serial
-- org
-- email
-- city
-- state
-- country
-- ca_url
-- crl_url
-- days
-- crl_days
+#### Config Table
 
-certificates (section title is the numeric serial number)
-- cn (the same text as the certificate bundle title)
-- status (Valid, Expired or Revoked)
-- expiry_date (%Y%m%d%H%M%SZ format)
-- revocation_date (%Y%m%d%H%M%SZ format)
-- subject (text)
+CREATE TABLE IF NOT EXISTS config (
+                id INTEGER PRIMARY KEY,
+                next_serial INTEGER,
+                next_crl_serial INTEGER,
+                org TEXT,
+                email TEXT,
+                city TEXT,
+                state TEXT,
+                country TEXT,
+                ca_url TEXT,
+                crl_url TEXT,
+                days INTEGER,
+                crl_days INTEGER,
+                schema_version INTEGER
+            )
+
+#### Certificate Authority Table
+
+CREATE TABLE IF NOT EXISTS certificate_authority (
+                serial INTEGER PRIMARY KEY,
+                cn TEXT,
+                title TEXT,
+                status TEXT,
+                expiry_date TEXT,
+                revocation_date TEXT,
+                subject TEXT
+            )
